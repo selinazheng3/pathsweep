@@ -1,12 +1,12 @@
 # PathSweep
 
-PathSweep is an autonomous litter-collecting robot built by a student team at NYU Tandon School of Engineering. It combines an Arduino controller, VEX motors and wheels, and infrared and ultrasonic sensors on a chassis designed for the project.
+PathSweep is an autonomous litter-collecting robot built as a team engineering project at NYU Tandon School of Engineering. An Arduino drives its VEX chassis, infrared and ultrasonic sensors detect its surroundings, and an onboard handheld vacuum collects litter.
 
-I was the project manager, designed and built the chassis, and programmed the motors and wheel movement. This repository documents the project and my part in it.
+I was the project manager, designed and built the chassis, and drafted the Arduino code for the motors, sensors, obstacle avoidance, and cleaning timer.
 
 ## Overview
 
-The team's goal was a robot that could move on its own and collect litter along its way. That meant bringing three kinds of work together in one prototype: a mechanical structure, a drive system, and sensors for detecting obstacles.
+The goal was a robot that could move on its own, avoid obstacles, and collect litter along its way. That meant bringing a mechanical structure, a drive system, sensors, and a vacuum together in one prototype.
 
 ## Hardware and software
 
@@ -14,29 +14,34 @@ The team's goal was a robot that could move on its own and collect litter along 
 | --- | --- |
 | Arduino | Controls the robot |
 | VEX motors and wheels | Drive system |
-| Infrared sensors | Sensing |
-| Ultrasonic sensor | Sensing |
-| Custom chassis | Holds the drive system, electronics, and sensors |
+| VEX chassis | Structural base |
+| Ultrasonic sensor (1) | Measures distance to obstacles |
+| Infrared sensors (2) | Sensing |
+| Handheld vacuum | Collects litter |
+| 3D-printed shell | Encloses the components |
 
 The robot's software was written for Arduino.
 
-## Contributions
+## How it works
 
-PathSweep was a team effort, and the finished robot is the team's collective work.
+The final program design follows a simple loop:
 
-**What I did**
+1. Record the start time, then check how long the robot has been running.
+2. If the cleaning time is up, stop the motors and end the program.
+3. Otherwise, measure the distance ahead with the ultrasonic sensor.
+4. If an obstacle is closer than 10 cm, move backward, turn, and continue forward. If not, keep moving forward.
+
+## My contributions
 
 - Served as project manager
-- Designed and built the chassis
+- Designed and built the VEX chassis
+- Drafted the motor, sensor, obstacle-avoidance, and timer code
 - Programmed the motors and wheel movement
 - Troubleshot motor direction and movement issues
-
-**What I worked on with teammates**
-
 - Assisted with circuit wiring
-- Assembled and integrated the physical components
+- Helped assemble and integrate the physical components
 
-Parts of the project not listed here, including the rest of the electronics and software, should be credited to the team as a whole.
+This list covers only my own work. Everything else, including the 3D-printed shell and the circuit design, was part of the wider team project and is not my individual work.
 
 ## Technical challenges
 
@@ -44,7 +49,7 @@ Parts of the project not listed here, including the rest of the electronics and 
 
 ## Results
 
-The team built a physical prototype that brought the chassis, drive system, and sensors together. This repository does not report performance measurements.
+The project produced a physical prototype that brought the chassis, drive system, sensors, and vacuum together. This repository does not report performance measurements.
 
 ## Potential improvements
 
@@ -63,4 +68,4 @@ pathsweep/
 └── docs/     Project documentation
 ```
 
-Source code, photographs, and documents will be added as they are collected and cleared with the team.
+Source code, photographs, and documents will be added as they are collected.
