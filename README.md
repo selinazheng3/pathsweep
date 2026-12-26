@@ -1,71 +1,56 @@
 # PathSweep
 
-PathSweep is an autonomous litter-collecting robot built as a team engineering project at NYU Tandon School of Engineering. An Arduino drives its VEX chassis, infrared and ultrasonic sensors detect its surroundings, and an onboard handheld vacuum collects litter.
+PathSweep is an autonomous litter-collecting robot built as a team engineering project at NYU Tandon School of Engineering. It drives on a VEX chassis controlled by an Arduino Uno, uses an ultrasonic sensor to avoid obstacles, and picks up litter with an onboard handheld vacuum.
 
-I was the project manager, designed and built the chassis, and drafted the Arduino code for the motors, sensors, obstacle avoidance, and cleaning timer.
+I was the project manager, designed and built the chassis, and drafted the Arduino code.
 
-## Overview
+<img src="images/prototype-front.jpg" alt="PathSweep prototype with green VEX wheels, a round 3D-printed shell, a handheld vacuum, and an ultrasonic sensor on the front" width="480">
 
-The goal was a robot that could move on its own, avoid obstacles, and collect litter along its way. That meant bringing a mechanical structure, a drive system, sensors, and a vacuum together in one prototype.
-
-## Hardware and software
+## Hardware
 
 | Component | Role |
 | --- | --- |
-| Arduino | Controls the robot |
-| VEX motors and wheels | Drive system |
-| VEX chassis | Structural base |
-| Ultrasonic sensor (1) | Measures distance to obstacles |
-| Infrared sensors (2) | Sensing |
+| Arduino Uno | Runs the control program |
+| PCA9685-based motor shield | Drives the two motors over I2C |
+| VEX motors, wheels, and chassis | Drive system and frame |
+| Ultrasonic sensor | Measures the distance to obstacles |
+| Two infrared sensors | Can guide the turn direction; disabled in the current code |
 | Handheld vacuum | Collects litter |
 | 3D-printed shell | Encloses the components |
 
-The robot's software was written for Arduino.
+<img src="images/prototype-back.jpg" alt="PathSweep prototype seen from above and behind, showing the wiring, battery, and vacuum inside the shell" width="480">
 
 ## How it works
 
-The final program design follows a simple loop:
+The program is in [`src/pathsweep/pathsweep.ino`](src/pathsweep/pathsweep.ino). It runs as a state machine:
 
-1. Record the start time, then check how long the robot has been running.
-2. If the cleaning time is up, stop the motors and end the program.
-3. Otherwise, measure the distance ahead with the ultrasonic sensor.
-4. If an obstacle is closer than 10 cm, move backward, turn, and continue forward. If not, keep moving forward.
+1. At startup, it turns on the vacuum and starts a five-minute timer.
+2. It reads the ultrasonic sensor about every 70 ms and drives forward while the path is clear.
+3. If an obstacle is within 10 cm, it stops, reverses for one second, turns for one second, and checks the path again. Turns alternate between right and left.
+4. After five minutes, it stops the motors and the vacuum.
+
+To run it, open the sketch in the Arduino IDE, select Arduino Uno, and upload. The only library it uses is `Wire`, which comes with the IDE.
 
 ## My contributions
 
-- Served as project manager
+- Managed the project
 - Designed and built the VEX chassis
-- Drafted the motor, sensor, obstacle-avoidance, and timer code
-- Programmed the motors and wheel movement
-- Troubleshot motor direction and movement issues
-- Assisted with circuit wiring
-- Helped assemble and integrate the physical components
+- Drafted the code for the motors, sensors, obstacle avoidance, and timer
+- Troubleshot motor direction and wheel movement
+- Helped with wiring and final assembly
 
-This list covers only my own work. Everything else, including the 3D-printed shell and the circuit design, was part of the wider team project and is not my individual work.
+The 3D-printed shell and the circuit design are the team's work, not mine. Final integration and debugging of the code were also shared with the team.
 
-## Technical challenges
+## Technical challenge
 
-**Left and right wheels turning in opposite directions.** During development, the wheels on the left and right sides of the robot rotated in opposite directions. To drive straight, both sides have to push the robot the same way; when they work against each other, a robot tends to turn instead of moving forward. Because the rest of the robot's behavior depended on reliable movement, this was an important problem to work through. I worked on troubleshooting it as part of programming the motors and wheel movement.
+During development, the left and right wheels turned in opposite directions, so the robot could not drive straight. I worked on this while programming the motors. The code has a direction setting for each motor, so either side can be reversed without rewiring.
 
-## Results
+## Results and next steps
 
-The project produced a physical prototype that brought the chassis, drive system, sensors, and vacuum together. This repository does not report performance measurements.
+The project produced a physical prototype that combines the chassis, drive system, sensors, and vacuum. We have not published performance measurements.
 
-## Potential improvements
+Possible improvements:
 
-These are ideas for future work, not features of the current robot:
-
-- Measure how reliably the robot collects litter and avoids obstacles, using a repeatable test course
+- Measure litter collection and obstacle avoidance on a repeatable test course
 - Add wheel encoders so the robot can correct its own movement
-- Test the sensors across different surfaces and lighting conditions
-
-## Repository structure
-
-```
-pathsweep/
-├── src/      Arduino source code
-├── images/   Prototype photographs
-└── docs/     Project documentation
-```
-
-Source code, photographs, and documents will be added as they are collected.
+- Test and enable the infrared sensors
