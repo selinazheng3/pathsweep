@@ -40,7 +40,7 @@ Parts of the project not listed here, including the rest of the electronics and 
 
 ## Technical challenges
 
-**Motor direction and movement.** The robot did not always move the way the code intended, and I worked on troubleshooting the direction of the motors and the movement of the wheels.
+**Left and right wheels turning in opposite directions.** During development, the wheels on the left and right sides of the robot rotated in opposite directions. To drive straight, both sides have to push the robot the same way; when they work against each other, a robot tends to turn instead of moving forward. Because the rest of the robot's behavior depended on reliable movement, this was an important problem to work through. I worked on troubleshooting it as part of programming the motors and wheel movement.
 
 ## Results
 
