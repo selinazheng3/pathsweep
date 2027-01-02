@@ -39,7 +39,6 @@ To run it, open the sketch in the Arduino IDE, select Arduino Uno, and upload. T
 - Troubleshot motor direction and wheel movement
 - Helped with wiring and final assembly
 
-The 3D-printed shell and the circuit design are the team's work, not mine. Final integration and debugging of the code were also shared with the team.
 
 ## Technical challenge
 
